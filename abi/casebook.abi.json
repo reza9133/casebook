@@ -1,0 +1,373 @@
+{
+  "ctor": {
+    "kwparams": {},
+    "params": []
+  },
+  "methods": {
+    "add_article": {
+      "kwparams": {},
+      "params": [
+        [
+          "charter_id",
+          "int"
+        ],
+        [
+          "text",
+          "string"
+        ]
+      ],
+      "payable": false,
+      "readonly": false,
+      "ret": "int"
+    },
+    "amend_article": {
+      "kwparams": {},
+      "params": [
+        [
+          "charter_id",
+          "int"
+        ],
+        [
+          "number",
+          "int"
+        ],
+        [
+          "text",
+          "string"
+        ]
+      ],
+      "payable": false,
+      "readonly": false,
+      "ret": "null"
+    },
+    "answer_case": {
+      "kwparams": {},
+      "params": [
+        [
+          "case_id",
+          "int"
+        ],
+        [
+          "statement",
+          "string"
+        ],
+        [
+          "articles",
+          "string"
+        ],
+        [
+          "evidence_url",
+          "string"
+        ]
+      ],
+      "payable": true,
+      "readonly": false,
+      "ret": "string"
+    },
+    "appeal": {
+      "kwparams": {},
+      "params": [
+        [
+          "case_id",
+          "int"
+        ],
+        [
+          "grounds",
+          "string"
+        ]
+      ],
+      "payable": true,
+      "readonly": false,
+      "ret": "string"
+    },
+    "cases_of": {
+      "kwparams": {},
+      "params": [
+        [
+          "who",
+          "string"
+        ],
+        [
+          "offset",
+          "int"
+        ],
+        [
+          "limit",
+          "int"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "credit_of": {
+      "kwparams": {},
+      "params": [
+        [
+          "who",
+          "string"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "docket_for": {
+      "kwparams": {},
+      "params": [
+        [
+          "charter_id",
+          "int"
+        ],
+        [
+          "articles",
+          "string"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "drop_case": {
+      "kwparams": {},
+      "params": [
+        [
+          "case_id",
+          "int"
+        ]
+      ],
+      "payable": false,
+      "readonly": false,
+      "ret": "null"
+    },
+    "exhibits_of": {
+      "kwparams": {},
+      "params": [
+        [
+          "case_id",
+          "int"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "expire": {
+      "kwparams": {},
+      "params": [
+        [
+          "case_id",
+          "int"
+        ]
+      ],
+      "payable": false,
+      "readonly": false,
+      "ret": "null"
+    },
+    "file_case": {
+      "kwparams": {},
+      "params": [
+        [
+          "charter_id",
+          "int"
+        ],
+        [
+          "claim",
+          "string"
+        ],
+        [
+          "facts",
+          "string"
+        ],
+        [
+          "articles",
+          "string"
+        ],
+        [
+          "evidence_url",
+          "string"
+        ],
+        [
+          "against",
+          "string"
+        ]
+      ],
+      "payable": true,
+      "readonly": false,
+      "ret": "string"
+    },
+    "finalize": {
+      "kwparams": {},
+      "params": [
+        [
+          "case_id",
+          "int"
+        ]
+      ],
+      "payable": false,
+      "readonly": false,
+      "ret": "null"
+    },
+    "found_charter": {
+      "kwparams": {},
+      "params": [
+        [
+          "title",
+          "string"
+        ],
+        [
+          "stake",
+          "int"
+        ],
+        [
+          "answer_window",
+          "int"
+        ],
+        [
+          "appeal_window",
+          "int"
+        ]
+      ],
+      "payable": false,
+      "readonly": false,
+      "ret": "int"
+    },
+    "get_case": {
+      "kwparams": {},
+      "params": [
+        [
+          "case_id",
+          "int"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "get_charter": {
+      "kwparams": {},
+      "params": [
+        [
+          "charter_id",
+          "int"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "hear": {
+      "kwparams": {},
+      "params": [
+        [
+          "case_id",
+          "int"
+        ]
+      ],
+      "payable": false,
+      "readonly": false,
+      "ret": "int"
+    },
+    "hear_appeal": {
+      "kwparams": {},
+      "params": [
+        [
+          "case_id",
+          "int"
+        ]
+      ],
+      "payable": false,
+      "readonly": false,
+      "ret": "int"
+    },
+    "list_cases": {
+      "kwparams": {},
+      "params": [
+        [
+          "charter_id",
+          "int"
+        ],
+        [
+          "offset",
+          "int"
+        ],
+        [
+          "limit",
+          "int"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "list_charters": {
+      "kwparams": {},
+      "params": [
+        [
+          "offset",
+          "int"
+        ],
+        [
+          "limit",
+          "int"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "precedents_of": {
+      "kwparams": {},
+      "params": [
+        [
+          "charter_id",
+          "int"
+        ],
+        [
+          "offset",
+          "int"
+        ],
+        [
+          "limit",
+          "int"
+        ]
+      ],
+      "readonly": true,
+      "ret": "string"
+    },
+    "ratify": {
+      "kwparams": {},
+      "params": [
+        [
+          "charter_id",
+          "int"
+        ]
+      ],
+      "payable": false,
+      "readonly": false,
+      "ret": "string"
+    },
+    "ruling_of": {
+      "kwparams": {},
+      "params": [
+        [
+          "case_id",
+          "int"
+        ]
+      ],
+      "readonly": true,
+      "ret": "int"
+    },
+    "solvency": {
+      "kwparams": {},
+      "params": [],
+      "readonly": true,
+      "ret": "string"
+    },
+    "stats": {
+      "kwparams": {},
+      "params": [],
+      "readonly": true,
+      "ret": "string"
+    },
+    "withdraw": {
+      "kwparams": {},
+      "params": [],
+      "payable": false,
+      "readonly": false,
+      "ret": "int"
+    }
+  }
+}
