@@ -241,7 +241,7 @@ npm test             # unit tests (format, receipt decoding, contract model)
 npm run build        # outputs frontend/dist
 ```
 
-Deploy to Cloudflare Pages with root directory `frontend`, build command `npm run build`, output `dist`. The contract address, RPC and explorer can be overridden with the `VITE_*` variables in `frontend/.env.example`. `frontend/scripts/record-demo.cjs` and `encode-demo.sh` regenerate the demo video.
+Deploy to Cloudflare Pages with root directory `frontend`, build command `npm run build`, output `dist`. The contract address, RPC and explorer can be overridden with the `VITE_*` variables in `frontend/.env.example`. `frontend/scripts/record-demo.cjs` and `encode-demo.sh` regenerate the demo video. The demo player needs HTTP range requests to jump to any second; if a host does not support them it downloads the video once and plays it from memory, so seeking and chapters work on any static host. Make sure `public/demo/casebook-demo.mp4` is committed (it is about 20 MB).
 
 ## Layout
 

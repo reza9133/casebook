@@ -10,6 +10,22 @@ const fmt = (s: number) => {
   return `${m}:${String(sec).padStart(2, "0")}`;
 };
 const RATES = [0.75, 1, 1.25, 1.5, 2];
+const MP4 = "./demo/casebook-demo.mp4";
+const WEBM = "./demo/casebook-demo.webm";
+
+/**
+ * Jumping around needs HTTP range requests. Most hosts support them, but some servers answer every request with the
+ * whole file, and then the browser can only play from the start (a seek jumps back to 0:00). So the player asks for two
+ * bytes first. If the answer is a proper partial response it streams the file as usual; if not, it downloads the file once
+ * (about 20 MB, with a progress ring) and plays it from memory, where every position is available.
+ */
+type Source = { state: "probing" } | { state: "stream"; url: string } | { state: "download"; pct: number } | { state: "memory"; url: string } | { state: "failed" };
+
+const pickUrl = () => {
+  const t = document.createElement("video");
+  const mp4 = t.canPlayType('video/mp4; codecs="avc1.640028"') || t.canPlayType("video/mp4");
+  return mp4 ? MP4 : WEBM;
+};
 
 /**
  * A video player built for jumping around: click or drag the bar, press a chapter, use the keyboard, or open a link
@@ -30,6 +46,40 @@ export function DemoPlayer({ chapters, startAt = 0 }: { chapters: Chapter[]; sta
   const [failed, setFailed] = useState(false);
   const [fs, setFs] = useState(false);
   const drag = useRef(false);
+  const [src, setSrc] = useState<Source>({ state: "probing" });
+
+  useEffect(() => {
+    const ctl = new AbortController();
+    let made: string | null = null;
+    const url = pickUrl();
+    (async () => {
+      try {
+        const probe = await fetch(url, { headers: { Range: "bytes=0-1" }, signal: ctl.signal, cache: "no-store" });
+        const type = probe.headers.get("content-type") || "";
+        if (!probe.ok || /text\/html/i.test(type)) { setSrc({ state: "failed" }); return; }
+        const ranged = probe.status === 206 && !!probe.headers.get("content-range");
+        if (ranged) { await probe.body?.cancel().catch(() => undefined); setSrc({ state: "stream", url }); return; }
+        // No range support: read the whole body that this response is already sending, with progress.
+        const total = Number(probe.headers.get("content-length")) || 0;
+        const reader = probe.body?.getReader();
+        if (!reader) { setSrc({ state: "stream", url }); return; }
+        const parts: Uint8Array[] = []; let got = 0;
+        setSrc({ state: "download", pct: 0 });
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          parts.push(value); got += value.length;
+          if (total) setSrc({ state: "download", pct: Math.min(99, Math.round((got / total) * 100)) });
+        }
+        made = URL.createObjectURL(new Blob(parts as BlobPart[], { type: url === MP4 ? "video/mp4" : "video/webm" }));
+        setSrc({ state: "memory", url: made });
+      } catch (e) {
+        if ((e as Error).name === "AbortError") return;
+        setSrc({ state: "stream", url }); // let the browser try on its own
+      }
+    })();
+    return () => { ctl.abort(); if (made) URL.revokeObjectURL(made); };
+  }, []);
 
   const seek = useCallback((t: number, play = false) => {
     const el = v.current; if (!el) return;
@@ -90,13 +140,16 @@ export function DemoPlayer({ chapters, startAt = 0 }: { chapters: Chapter[]; sta
   return (
     <div className="player-wrap">
       <div className={`player ${fs ? "fs" : ""}`} ref={box} tabIndex={0} onKeyDown={onKey} aria-label="Demo video player" data-testid="player">
-        <video ref={v} preload="metadata" playsInline poster="./demo/poster.jpg" onClick={toggle} data-testid="video">
-          <source src="./demo/casebook-demo.mp4" type="video/mp4" />
-          <source src="./demo/casebook-demo.webm" type="video/webm" />
-        </video>
-        {(waiting && !failed) && <div className="player-wait"><RingSpinner size={42} tone="#fff" /></div>}
-        {!playing && !failed && <button className="player-big" onClick={toggle} aria-label="Play"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg></button>}
-        {failed && <div className="player-fail"><b>The video could not be loaded.</b><p className="small">Your browser may not support these formats, or the file is missing. Try reloading the page.</p></div>}
+        <video ref={v} preload="metadata" playsInline poster="./demo/poster.jpg" onClick={toggle} data-testid="video"
+          src={src.state === "stream" || src.state === "memory" ? src.url : undefined} />
+        {((waiting || src.state === "probing" || src.state === "download") && !failed && src.state !== "failed") && (
+          <div className="player-wait">
+            <RingSpinner size={42} tone="#fff" />
+            {src.state === "download" && <span className="player-pct" data-testid="player-loading">Loading the video{src.pct ? ` ${src.pct}%` : ""}</span>}
+          </div>
+        )}
+        {!playing && !failed && src.state !== "failed" && src.state !== "probing" && src.state !== "download" && <button className="player-big" onClick={toggle} aria-label="Play"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg></button>}
+        {(failed || src.state === "failed") && <div className="player-fail"><b>The video could not be loaded.</b><p className="small">Your browser may not support these formats, or the file is missing. Try reloading the page.</p></div>}
         <div className="player-ui">
           <div
             className="seek" ref={bar} role="slider" tabIndex={-1} aria-label="Seek" aria-valuemin={0} aria-valuemax={Math.round(dur)} aria-valuenow={Math.round(cur)} aria-valuetext={`${fmt(cur)} of ${fmt(dur)}`} data-testid="seekbar"
