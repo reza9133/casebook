@@ -373,7 +373,7 @@ Verdicts: UPHELD = under the charter the claim is right. DENIED = under the char
 Rules of this court:
 - For UPHELD or DENIED list the article numbers you rely on.
 - For every precedent listed above give a treatment: {treatments}.
-- If a precedent was decided under an article that a party pleads in this case, it cannot be NOT_APPLICABLE: either follow it (your verdict must then equal its verdict) or distinguish it by naming the material difference in the facts ({MIN_REASON} to {MAX_REASON} characters).{overrule_rule}
+- If a precedent was decided under an article that a party pleads in this case or that you rely on, it cannot be NOT_APPLICABLE: either follow it (your verdict must then equal its verdict) or distinguish it by naming the material difference in the facts ({MIN_REASON} to {MAX_REASON} characters).{overrule_rule}
 - "holding": for UPHELD or DENIED one general sentence of {MIN_HOLDING} to {MAX_HOLDING} characters stating the rule you applied, no broader than these facts. For UNSETTLED use "".
 - "reasoning": at most two sentences.
 
@@ -471,9 +471,12 @@ def _ruling_problem(res, ctx: dict) -> str:
         return "every precedent needs exactly one treatment"
     allowed = (FOLLOWED, DISTINGUISHED, NOT_APPLICABLE) + ((OVERRULED,) if ctx["appeal"] else ())
     overruled = []
-    # Articles in play are the ones the parties pleaded. They are fixed by the parties, so a bench cannot step around a
-    # precedent by leaving its article off its own list, and nothing a bench writes decides which law applies.
-    in_play = set()
+    # A precedent may not be set aside as NOT_APPLICABLE when it rests on an article in play: one the ruling itself relies
+    # on, or one either party pleaded. The pleaded set is fixed by the parties, so a bench cannot step around a precedent
+    # by leaving its article off its own list; the cited set stops it from relying on an article it never pleaded and then
+    # ignoring the precedents decided under it. This only limits the ruling being checked: which precedents later benches
+    # are shown, and whether a ruling becomes law, never depend on the citation list (see _docket and _followed).
+    in_play = set(res["articles"])
     for side in ctx["sides"]:
         in_play |= set(side["articles"])
     for p, row in zip(ctx["docket"], rows):

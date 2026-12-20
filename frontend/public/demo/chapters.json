@@ -1,86 +1,86 @@
 [
  {
-  "t": 0.7,
+  "t": 0.8,
   "title": "Welcome",
   "blurb": "Casebook is a common-law court on GenLayer: AI validators rule, and the next bench must answer to every earlier ruling."
  },
  {
-  "t": 17.3,
+  "t": 17.4,
   "title": "Connect a wallet",
   "blurb": "Wallets are discovered with EIP-6963: every installed wallet announces itself, so you pick one by name."
  },
  {
-  "t": 39.2,
+  "t": 40.8,
   "title": "Disconnect works too",
   "blurb": "Open the account menu and press Disconnect. The site forgets the wallet and stays disconnected after a reload."
  },
  {
-  "t": 55.5,
+  "t": 57.5,
   "title": "Browse the charters",
   "blurb": "A charter is a short book of rules. Each one sets its own stake and time windows."
  },
  {
-  "t": 68.7,
+  "t": 70.9,
   "title": "Found a charter",
   "blurb": "Anyone can found a charter. Pick a title, a stake per side and the time windows."
  },
  {
-  "t": 90.7,
+  "t": 94.1,
   "title": "Write the articles",
   "blurb": "The founder adds articles while the charter is a draft. Each article is one plain sentence."
  },
  {
-  "t": 135.1,
+  "t": 141.9,
   "title": "Ratify",
   "blurb": "Ratifying asks the validators to check that no two articles contradict each other. After that the charter is in force and can never change."
  },
  {
-  "t": 155,
+  "t": 163,
   "title": "File a case",
   "blurb": "Switch to Bram, who lent a novel and wants it paid for. He pleads articles 1 and 2 and stakes 0.1 GEN."
  },
  {
-  "t": 185.6,
+  "t": 197.1,
   "title": "Answer the case",
   "blurb": "Cleo takes the other side. She stakes the same amount and pleads article 3."
  },
  {
-  "t": 206.2,
+  "t": 219.4,
   "title": "Call the bench",
   "blurb": "Anyone can call the bench once a case is answered. The validators read both sides and the binding case law, then rule."
  },
  {
-  "t": 235.4,
+  "t": 250.4,
   "title": "Appeal",
   "blurb": "The loser may appeal within the appeal window by posting a bond of twice the stake and saying what the first bench got wrong."
  },
  {
-  "t": 283.7,
+  "t": 301.3,
   "title": "Case law",
   "blurb": "A ruling that survives becomes a binding precedent. The next bench must say whether it follows, distinguishes or overrules it."
  },
  {
-  "t": 297,
+  "t": 314.8,
   "title": "Finalize after the window",
   "blurb": "A ruling nobody appeals is finalized once the appeal window has passed. The sandbox has time-travel buttons for this."
  },
  {
-  "t": 314.9,
+  "t": 333.4,
   "title": "Withdraw your winnings",
   "blurb": "Payouts are credits, never pushed. The winner pulls them with Withdraw."
  },
  {
-  "t": 337.1,
+  "t": 357,
   "title": "The books always balance",
   "blurb": "The Ledger page proves solvency: deposited equals paid plus owed plus locked."
  },
  {
-  "t": 347.9,
+  "t": 368,
   "title": "Read the docs",
   "blurb": "Fourteen documentation pages cover concepts, money, the full contract reference, wallets and integration code."
  },
  {
-  "t": 361.3,
+  "t": 381.7,
   "title": "Your turn",
   "blurb": "Connect a wallet on GenLayer Studionet and file the first case. Source: github.com/reza9133/casebook"
  }

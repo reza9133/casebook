@@ -202,6 +202,24 @@ def test_the_cited_articles_still_have_to_overlap(ready):
     assert ready.vm.run_validator() is False
 
 
+def test_a_leader_cannot_cite_an_unpleaded_article_and_set_its_precedent_aside(ready):
+    old = ready.precedent(articles="1")
+    new = ready.file(articles="2")["case"]
+    assert ready.answer(new, articles="3")["ok"]
+    skip = [{"id": old, "treatment": "NOT_APPLICABLE", "reason": ""}]
+    # a ruling that relies on article 2 may set the precedent under article 1 aside: nobody pleaded or relied on it
+    ready.hear(new, ruling("DENIED", articles=(2,), precedents=skip))
+    stored = ready.vm._captured_validators[-1][0]
+    ready.model(bench=ruling("DENIED", articles=(2,), precedents=skip))
+    assert ready.vm.run_validator(leader_result=copy.deepcopy(stored)) is True
+    # the same ruling, but citing article 1, would let a contrary verdict stand with no distinction
+    forged = copy.deepcopy(stored)
+    forged["articles"] = [1, 2]
+    assert ready.vm.run_validator(leader_result=forged) is False
+    forged["articles"] = [1]
+    assert ready.vm.run_validator(leader_result=forged) is False
+
+
 def _exhibit_case(ready, claimant_page=PAGE, respondent_page=None):
     pages = {PROOF: (200, claimant_page)}
     if respondent_page:

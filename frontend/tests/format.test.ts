@@ -17,12 +17,12 @@ describe("format", () => {
     expect(parseUnits("-1")).toBeNull();
   });
   it("shortens and compares addresses", () => {
-    expect(short("0x5B9C6b564C6De03f49137C89EA636A3E59d9cf5b")).toMatch(/^0x5B9C.*cf5b$/);
+    expect(short("0x1dF4Bd8e2Eba289B8B554c2Ff4E1E9A0826c67CF")).toMatch(/^0x1dF4.*67CF$/);
     expect(sameAddr("0xAbC", "0xabc")).toBe(true);
     expect(sameAddr(undefined, "0xabc")).toBe(false);
   });
   it("validates addresses, article lists and urls", () => {
-    expect(isEvmAddress("0x5B9C6b564C6De03f49137C89EA636A3E59d9cf5b")).toBe(true);
+    expect(isEvmAddress("0x1dF4Bd8e2Eba289B8B554c2Ff4E1E9A0826c67CF")).toBe(true);
     expect(isEvmAddress("0x123")).toBe(false);
     expect(parseArticles("1, 3,3")).toEqual(expect.arrayContaining([1, 3]));
     expect(isPublicHttps("https://example.org/x")).toBe(true);

@@ -300,7 +300,7 @@ export class SimCourt {
     const reasoning = `Sandbox bench: the claimant's account matched the pleaded articles with weight ${a}, the respondent's with weight ${b}${prior ? ", after weighing the grounds of appeal" : ""}. The real validators reason in prose; this is a keyword stand-in.`.slice(0, 300);
     const dock = this.docket(ch, plea);
     const precedents = dock.map((e) => {
-      const inPlay = e.articles.some((x: number) => plea.includes(x));
+      const inPlay = e.articles.some((x: number) => plea.includes(x) || relied.includes(x));
       if (!inPlay) return { id: e.id, treatment: "NOT_APPLICABLE" };
       if (e.verdict === verdict) return { id: e.id, treatment: "FOLLOWED" };
       if (prior && verdict !== 3 && verdict !== prior.verdict) return { id: e.id, treatment: "OVERRULED", reason: "The earlier ruling reached the opposite verdict on the same article; the appeal bench no longer follows it." };

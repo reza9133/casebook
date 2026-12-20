@@ -1,0 +1,936 @@
+{
+  "outcome": "passed",
+  "rpc": "https://studio.genlayer.com/api",
+  "contract": "0x1dF4Bd8e2Eba289B8B554c2Ff4E1E9A0826c67CF",
+  "accounts": {
+    "founder": "0xF296aE5F0B9eC9001A36ed105EEe9FcD93d53a5f",
+    "claimant": "0x95fCC7b651EA0E9a5B50d430251C99a79C6C2a9e",
+    "respondent": "0x0Ad7343a0eCBe018a999823c7f538Ca27Fbe83f8",
+    "stranger": "0x3BF735f577A5492E51064D57A624b609BB636A54"
+  },
+  "passed": 104,
+  "failed": 0,
+  "minutes": 22.8,
+  "rpc_calls": 474,
+  "rpc_retries": 0,
+  "transactions": [
+    {
+      "by": "founder",
+      "method": "<deploy>",
+      "hash": "0x3769b22ad04d8a89a7f55d576e906c6131d95b872f0bff7359d2e765ed8bcb93",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 2.5
+    },
+    {
+      "by": "founder",
+      "method": "found_charter",
+      "hash": "0x8d2b34142f60366b14666cb8ff77119fb999a477d51508eceaaf681d98d5d570",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 16.3
+    },
+    {
+      "by": "founder",
+      "method": "add_article",
+      "hash": "0xc39cdf25d77a287de9a006983bcffaeb99401115e4893de585c224a5e40ffcfb",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 18.8
+    },
+    {
+      "by": "founder",
+      "method": "add_article",
+      "hash": "0x1d7fc91699973d8c26f8e0dfd65e35b81e1ef84496318c38341526830e50ed0e",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 16.0
+    },
+    {
+      "by": "founder",
+      "method": "add_article",
+      "hash": "0xaba42b78db2122f7a28e96dea11bc76eee33ce1becbfe989a099b41e02efcdfa",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 19.1
+    },
+    {
+      "by": "stranger",
+      "method": "add_article",
+      "hash": "0x75b80ee3b54317ae12baadef22c6d65faff75c79e2d1f9236a11476182020359",
+      "accepted": true,
+      "ok": false,
+      "error": "Only the founder can do that.",
+      "seconds": 19.0
+    },
+    {
+      "by": "founder",
+      "method": "ratify",
+      "hash": "0xb0cb1cf1eb3f8b8f7064a473ad9dadb0924aa65f91a4caab14555131e0413ce0",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 22.1
+    },
+    {
+      "by": "founder",
+      "method": "add_article",
+      "hash": "0xee1fc7dea72d1f8644821c8df0413279182efb15b888ae8971b2330bfa949238",
+      "accepted": true,
+      "ok": false,
+      "error": "The charter is in force and can no longer change.",
+      "seconds": 15.7
+    },
+    {
+      "by": "founder",
+      "method": "found_charter",
+      "hash": "0x6dba562946e2c22abdc6a9248906694f16910d65955f827afa2d14b54ecaefe8",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 15.6
+    },
+    {
+      "by": "founder",
+      "method": "add_article",
+      "hash": "0xdc43c04aa95393915f07518fa0064d05d9d8d82eefdabd23d71e05ef104426c5",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 15.8
+    },
+    {
+      "by": "founder",
+      "method": "add_article",
+      "hash": "0xbabf1b5b0d9472e1f2c856d2a26d1d3143628997d1ee425bf6546eb4726a5b2d",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 15.7
+    },
+    {
+      "by": "founder",
+      "method": "ratify",
+      "hash": "0x676255bb912d48285c601e234ca23ce74efafa639351d069a1ddb948fd21fe67",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 22.0
+    },
+    {
+      "by": "founder",
+      "method": "found_charter",
+      "hash": "0xd5c36c05ee9669ec17efd29294d60f3d842d48ea95b7a2e979cefbaef72d3840",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 18.8
+    },
+    {
+      "by": "founder",
+      "method": "add_article",
+      "hash": "0x4c939dd925edbdcb9c5f807e16ddc379c8aee011568d641028a96970a2166694",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 15.8
+    },
+    {
+      "by": "founder",
+      "method": "add_article",
+      "hash": "0xe73a42bb72babe293e6e212c01c4791495054bf7ef052b20de036b2a81caaede",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 18.8
+    },
+    {
+      "by": "founder",
+      "method": "add_article",
+      "hash": "0x43116280380a1805c436f3423bef47b9068f9f2bcf94623e9ecf7be8096559e1",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 15.9
+    },
+    {
+      "by": "founder",
+      "method": "ratify",
+      "hash": "0x8ebb3a4c489b0d84741c5fadd127cf4c2ee71290c78e9028284a5f3e69c79c11",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 25.1
+    },
+    {
+      "by": "claimant",
+      "method": "file_case",
+      "hash": "0x30407c6ac8dbd39fdcf02208013d45437ac90a1e9c74a230bb3e2f6d55613a1c",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 16.4
+    },
+    {
+      "by": "stranger",
+      "method": "file_case",
+      "hash": "0x4dbc3036f10a758219989bcecb509a2b456a8fab765dd6f678c8853aeba93069",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 19.1
+    },
+    {
+      "by": "stranger",
+      "method": "file_case",
+      "hash": "0xa6cbccb40eaa7255dd8a6d90eb58a7dd41f26abfeada490bbed3eda2dee8b24b",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 19.7
+    },
+    {
+      "by": "claimant",
+      "method": "file_case",
+      "hash": "0x64805bd26579bad7df799ead322e2c6e51d5f105e8669e2cf4a0072b20c17f4f",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 15.8
+    },
+    {
+      "by": "respondent",
+      "method": "answer_case",
+      "hash": "0xb6774bafac94f3865da8f28394a36e45aa12161f360c27a9d5a499849f9a8309",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 19.1
+    },
+    {
+      "by": "stranger",
+      "method": "hear",
+      "hash": "0x9880c8ec13f0334b4e0adb4766f2562f1b26cfdd2c6c91132baec04a64b8db53",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 25.4
+    },
+    {
+      "by": "stranger",
+      "method": "finalize",
+      "hash": "0x79e44449ec902292ec69e903a8609790f7439e5598ee7945c6ec1a968e1946f4",
+      "accepted": true,
+      "ok": false,
+      "error": "The appeal window is still open.",
+      "seconds": 18.8
+    },
+    {
+      "by": "stranger",
+      "method": "finalize",
+      "hash": "0xb87e973bf86724d326498b8592a504ddba403c846ccaf26405ab4a125b22fef7",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 13.6
+    },
+    {
+      "by": "claimant",
+      "method": "file_case",
+      "hash": "0xba938f1bc3f459cc7e7fc005eeb1ca931e9c176b107ef723948cd48728634d36",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 15.7
+    },
+    {
+      "by": "respondent",
+      "method": "answer_case",
+      "hash": "0x49a0b73bcf379857037640a7367c935418ac93dec2aac618fc0516ea8e990de3",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 15.7
+    },
+    {
+      "by": "stranger",
+      "method": "hear",
+      "hash": "0x9024d262ff1a5787c9dfbfd0e9725045b6dc28a3ee5ec1c4cb2a9b6b42533577",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 40.8
+    },
+    {
+      "by": "stranger",
+      "method": "finalize",
+      "hash": "0x4335d1e682c7488b510f55005b3db5eff793e4aed00616bc4cab2fc770cfb778",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 13.9
+    },
+    {
+      "by": "claimant",
+      "method": "file_case",
+      "hash": "0xa5451b0f0a5dacc2622edf00f566081154295f555605b02e492a01a1b552805a",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 18.8
+    },
+    {
+      "by": "respondent",
+      "method": "answer_case",
+      "hash": "0xd2b9df5eabc29ca55d9129de512c522addb31fbb31547e1708b4c97b793ea7a8",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 18.7
+    },
+    {
+      "by": "stranger",
+      "method": "hear",
+      "hash": "0xa9b395f5e1b09b2bb19fc629551ee2d39bec2f9b255d55cbc92797c8d999a59c",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 25.2
+    },
+    {
+      "by": "claimant",
+      "method": "appeal",
+      "hash": "0x54ca5a0317971629408d56809439356f57d89a1d6e7b2d325713ba4b59556401",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 15.8
+    },
+    {
+      "by": "claimant",
+      "method": "appeal",
+      "hash": "0x6e9084f7448a7b7f4d10bc3da79c22a30c0a3452a3d0f94f992da339e09da26d",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 15.9
+    },
+    {
+      "by": "stranger",
+      "method": "finalize",
+      "hash": "0x5cff858a991b8190e591a2a440b4a48305713d4c82e316c44168ac14d578a761",
+      "accepted": true,
+      "ok": false,
+      "error": "Only a ruled case can be finalized.",
+      "seconds": 15.9
+    },
+    {
+      "by": "stranger",
+      "method": "hear_appeal",
+      "hash": "0xeae9e478ff093b538df5480d12b5885b0083f646f390ecb790e3891d87d08f53",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 25.3
+    },
+    {
+      "by": "claimant",
+      "method": "file_case",
+      "hash": "0xbeaba4c2b4d9cd62136e0f25d6384b720026c376fa022f982fbb67490e8d06a5",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 37.7
+    },
+    {
+      "by": "stranger",
+      "method": "drop_case",
+      "hash": "0xd34bc747d6fb5e3340db3cd74db09c58629aeef4c037e19bed0036e05a10040e",
+      "accepted": true,
+      "ok": false,
+      "error": "Only the claimant can drop the case.",
+      "seconds": 15.6
+    },
+    {
+      "by": "claimant",
+      "method": "drop_case",
+      "hash": "0x436ef8597fd1e9fcaef145594fc294e29adcc5562bbf1760f5a9d894437ed208",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 25.3
+    },
+    {
+      "by": "stranger",
+      "method": "hear",
+      "hash": "0x0343ca047f4a8570f9e6f36b66e0ae41cc123865bfdbe5e9d142f70ba3b12385",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 35.8
+    },
+    {
+      "by": "founder",
+      "method": "withdraw",
+      "hash": "0x20891601d9b3d73d6392daa9101ac93f55d682b142448e8f6fc088242b675ed9",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 52.3
+    },
+    {
+      "by": "claimant",
+      "method": "withdraw",
+      "hash": "0x2ef73da311cad3c2a4598e53c89f2916721a989daee06ad6cf09dc565ec40dcc",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 61.7
+    },
+    {
+      "by": "respondent",
+      "method": "withdraw",
+      "hash": "0x6f850972939227fe7c164892348c95b469bf63a51a09f1f36967115d53b4bcbf",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 52.7
+    },
+    {
+      "by": "stranger",
+      "method": "withdraw",
+      "hash": "0x3299fdfd59b4faf0c8cf07cf997aa52969fe80f60de6c3ff419c529d81b2a7dc",
+      "accepted": true,
+      "ok": true,
+      "error": "",
+      "seconds": 48.9
+    }
+  ],
+  "checks": [
+    {
+      "name": "chain id is 61999 (Studionet)",
+      "passed": true,
+      "detail": "61999"
+    },
+    {
+      "name": "deployment executed without error",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "contract address found in the receipt",
+      "passed": true,
+      "detail": "0x1dF4Bd8e2Eba289B8B554c2Ff4E1E9A0826c67CF"
+    },
+    {
+      "name": "founder: found_charter",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "add article to charter 0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "add article to charter 0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "add article to charter 0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "only the founder can draft",
+      "passed": true,
+      "detail": "accepted=True ok=False Only the founder can do that."
+    },
+    {
+      "name": "validators review charter 0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "a coherent charter comes into force",
+      "passed": true,
+      "detail": "The articles impose distinct, non-contradictory conditions on grant eligibility regarding open source licenses, frequency, and employer payment."
+    },
+    {
+      "name": "a charter in force cannot change",
+      "passed": true,
+      "detail": "accepted=True ok=False The charter is in force and can no longer change."
+    },
+    {
+      "name": "founder: found_charter",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "add article to charter 1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "add article to charter 1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "validators review charter 1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "the validators refuse two articles that contradict each other",
+      "passed": true,
+      "detail": "Articles 1 and 2 contradict each other. Article 1 permits every guild member to vote, whereas Article 2 forbids any guild member from voting, making the two provisions mutually exclusive."
+    },
+    {
+      "name": "founder: found_charter",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "add article to charter 2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "add article to charter 2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "add article to charter 2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "validators review charter 2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "quick court is in force",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claimant: file_case",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "charter 2 accepted the claim of the claimant",
+      "passed": true,
+      "detail": "{'ok': True, 'case': 0}"
+    },
+    {
+      "name": "a wrong stake does not revert",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "the refusal explains itself",
+      "passed": true,
+      "detail": "{'ok': False, 'error': 'Attach exactly the stake of this charter: 10000000000000000 wei.', 'refunded': '5000000000000000'}"
+    },
+    {
+      "name": "a steering filing does not revert",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "steering text is refused",
+      "passed": true,
+      "detail": "{'ok': False, 'error': 'The facts may not try to instruct the bench.', 'refunded': '10000000000000000'}"
+    },
+    {
+      "name": "no case was opened",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "after refusals: founder is owed 0 wei",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "after refusals: claimant is owed 0 wei",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "after refusals: respondent is owed 0 wei",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "after refusals: stranger is owed 15000000000000000 wei",
+      "passed": true,
+      "detail": "15000000000000000"
+    },
+    {
+      "name": "claimant: file_case",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "charter 2 accepted the claim of the claimant",
+      "passed": true,
+      "detail": "{'ok': True, 'case': 1}"
+    },
+    {
+      "name": "respondent: answer_case",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "case 1 is answered",
+      "passed": true,
+      "detail": "{'ok': True, 'case': 1}"
+    },
+    {
+      "name": "the bench rules on case 1 (hear)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "a first ruling is open to appeal",
+      "passed": true,
+      "detail": "RULED"
+    },
+    {
+      "name": "the exhibit was read by the validators",
+      "passed": true,
+      "detail": "['READ', 'NONE']"
+    },
+    {
+      "name": "the exhibit text was sealed at the first hearing",
+      "passed": true,
+      "detail": "['READ', 'NONE']"
+    },
+    {
+      "name": "the ruling is not yet law",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "cannot finalize while the appeal window is open",
+      "passed": true,
+      "detail": "accepted=True ok=False The appeal window is still open."
+    },
+    {
+      "name": "stranger: finalize",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "case A is final",
+      "passed": true,
+      "detail": "FINAL"
+    },
+    {
+      "name": "a decided case became precedent",
+      "passed": true,
+      "detail": "[{'id': 1, 'verdict': 1, 'articles': [1], 'holding': 'A project that is open source and has not yet received a grant this season meets the charter requirements for eligibility.'}]"
+    },
+    {
+      "name": "other contracts can read the ruling",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "after case A: founder is owed 500000000000000 wei",
+      "passed": true,
+      "detail": "500000000000000"
+    },
+    {
+      "name": "after case A: claimant is owed 19500000000000000 wei",
+      "passed": true,
+      "detail": "19500000000000000"
+    },
+    {
+      "name": "after case A: respondent is owed 0 wei",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "after case A: stranger is owed 15000000000000000 wei",
+      "passed": true,
+      "detail": "15000000000000000"
+    },
+    {
+      "name": "claimant: file_case",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "charter 2 accepted the claim of the claimant",
+      "passed": true,
+      "detail": "{'ok': True, 'case': 2}"
+    },
+    {
+      "name": "respondent: answer_case",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "case 2 is answered",
+      "passed": true,
+      "detail": "{'ok': True, 'case': 2}"
+    },
+    {
+      "name": "the bench rules on case 2 (hear)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "the bench was shown case A",
+      "passed": true,
+      "detail": "[{'id': 1, 'reason': \"Quill is open source and has received no grant this season, matching the precedent's eligibility facts.\", 'treatment': 'FOLLOWED'}]"
+    },
+    {
+      "name": "the bench dealt with the precedent",
+      "passed": true,
+      "detail": "FOLLOWED"
+    },
+    {
+      "name": "following means reaching the same verdict",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "stranger: finalize",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claimant: file_case",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "charter 0 accepted the claim of the claimant",
+      "passed": true,
+      "detail": "{'ok': True, 'case': 3}"
+    },
+    {
+      "name": "respondent: answer_case",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "case 3 is answered",
+      "passed": true,
+      "detail": "{'ok': True, 'case': 3}"
+    },
+    {
+      "name": "the bench rules on case 3 (hear)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "a short appeal bond does not revert",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "the short bond is refused",
+      "passed": true,
+      "detail": "{'ok': False, 'error': 'Attach exactly the appeal bond: 20000000000000000 wei.', 'refunded': '10000000000000000'}"
+    },
+    {
+      "name": "claimant appeals",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "the appeal is lodged",
+      "passed": true,
+      "detail": "{'ok': True, 'case': 3}"
+    },
+    {
+      "name": "an appealed case cannot be finalized",
+      "passed": true,
+      "detail": "accepted=True ok=False Only a ruled case can be finalized."
+    },
+    {
+      "name": "the bench rules on case 3 (hear_appeal)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "the appealed case is final",
+      "passed": true,
+      "detail": "FINAL"
+    },
+    {
+      "name": "the appeal ruling is the law (when decided)",
+      "passed": true,
+      "detail": "BINDING"
+    },
+    {
+      "name": "after the appeal: founder is owed 1500000000000000 wei",
+      "passed": true,
+      "detail": "1500000000000000"
+    },
+    {
+      "name": "after the appeal: claimant is owed 49000000000000000 wei",
+      "passed": true,
+      "detail": "49000000000000000"
+    },
+    {
+      "name": "after the appeal: respondent is owed 39500000000000000 wei",
+      "passed": true,
+      "detail": "39500000000000000"
+    },
+    {
+      "name": "after the appeal: stranger is owed 15000000000000000 wei",
+      "passed": true,
+      "detail": "15000000000000000"
+    },
+    {
+      "name": "claimant: file_case",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "charter 0 accepted the claim of the claimant",
+      "passed": true,
+      "detail": "{'ok': True, 'case': 4}"
+    },
+    {
+      "name": "only the claimant can drop a case",
+      "passed": true,
+      "detail": "accepted=True ok=False Only the claimant can drop the case."
+    },
+    {
+      "name": "claimant: drop_case",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "the dropped case is void",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "the bench rules on case 0 (hear)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "advisory ruling: final at once",
+      "passed": true,
+      "detail": "FINAL"
+    },
+    {
+      "name": "advisory ruling: never precedent",
+      "passed": true,
+      "detail": "NONE"
+    },
+    {
+      "name": "advisory ruling: reads as undecided for other contracts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "before withdrawing: founder is owed 1500000000000000 wei",
+      "passed": true,
+      "detail": "1500000000000000"
+    },
+    {
+      "name": "before withdrawing: claimant is owed 69000000000000000 wei",
+      "passed": true,
+      "detail": "69000000000000000"
+    },
+    {
+      "name": "before withdrawing: respondent is owed 39500000000000000 wei",
+      "passed": true,
+      "detail": "39500000000000000"
+    },
+    {
+      "name": "before withdrawing: stranger is owed 15000000000000000 wei",
+      "passed": true,
+      "detail": "15000000000000000"
+    },
+    {
+      "name": "the books balance",
+      "passed": true,
+      "detail": "{'deposited': '125000000000000000', 'paid': '0', 'owed': '125000000000000000', 'locked': '0', 'balanced': True}"
+    },
+    {
+      "name": "founder: withdraw executed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "founder: 1500000000000000 wei arrived (network fee 126305000000823)",
+      "passed": true,
+      "detail": "gained 1373694999999177"
+    },
+    {
+      "name": "founder: nothing left to withdraw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claimant: withdraw executed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claimant: 69000000000000000 wei arrived (network fee 126305000000823)",
+      "passed": true,
+      "detail": "gained 68873694999999177"
+    },
+    {
+      "name": "claimant: nothing left to withdraw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "respondent: withdraw executed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "respondent: 39500000000000000 wei arrived (network fee 126305000000823)",
+      "passed": true,
+      "detail": "gained 39373694999999177"
+    },
+    {
+      "name": "respondent: nothing left to withdraw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "stranger: withdraw executed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "stranger: 15000000000000000 wei arrived (network fee 126305000000823)",
+      "passed": true,
+      "detail": "gained 14873694999999177"
+    },
+    {
+      "name": "stranger: nothing left to withdraw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "the books still balance",
+      "passed": true,
+      "detail": "{'deposited': '125000000000000000', 'paid': '125000000000000000', 'owed': '0', 'locked': '0', 'balanced': True}"
+    }
+  ]
+}

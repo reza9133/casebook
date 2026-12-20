@@ -2,7 +2,7 @@
 const env = import.meta.env as Record<string, string | undefined>;
 
 export const CONTRACT_ADDRESS = (env.VITE_CASEBOOK_ADDRESS ||
-  "0x5B9C6b564C6De03f49137C89EA636A3E59d9cf5b") as `0x${string}`;
+  "0x1dF4Bd8e2Eba289B8B554c2Ff4E1E9A0826c67CF") as `0x${string}`;
 
 export const CHAIN = {
   id: 61999,

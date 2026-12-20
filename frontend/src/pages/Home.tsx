@@ -114,7 +114,7 @@ export default function Home() {
             <span className="kicker">Stare decisis, enforced by code</span>
             <h2>The model proposes.<br />Plain code decides what a ruling may be.</h2>
             <p className="lede" style={{ fontSize: "1.1rem" }}>
-              Every ruling must give each precedent in its docket a treatment: <b>followed</b>, <b>distinguished</b> or <b>not applicable</b>. A precedent resting on an article either party pleaded can never be waved away as not applicable, so a bench cannot sidestep the law by leaving an article out of its citations.
+              Every ruling must give each precedent in its docket a treatment: <b>followed</b>, <b>distinguished</b> or <b>not applicable</b>. A precedent resting on an article either party pleaded, or one the ruling itself relies on, can never be waved away as not applicable, so a bench cannot sidestep the law by leaving an article out of its citations or by citing one nobody pleaded.
             </p>
             <ul className="ticks">
               <li>Same code checks the leader's ruling and each validator's own.</li>

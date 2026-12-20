@@ -316,13 +316,36 @@ def test_the_docket_follows_the_articles_the_parties_pleaded_not_the_ones_the_be
     assert [p["id"] for p in ready.docket(articles="3")] == [other, old]  # nothing matches 3: newest first
 
 
-def test_what_the_bench_cites_does_not_put_a_precedent_in_play(ready):
-    ready.precedent(articles="1")
+def test_an_article_the_bench_relies_on_puts_its_precedent_in_play(ready):
+    old = ready.precedent(articles="1")
     new = ready.file(articles="2")["case"]
     assert ready.answer(new, articles="3")["ok"]
-    # the bench relies on article 1, but neither party pleaded it: the precedent may be set aside
-    ready.hear(new, ruling("DENIED", articles=(1,), precedents=[{"id": 0, "treatment": "NOT_APPLICABLE", "reason": ""}]))
-    assert ready.case(new)["rulings"][0]["precedents"][0]["treatment"] == "NOT_APPLICABLE"
+    assert [p["id"] for p in ready.docket(articles="2")] == [old]  # shown to the bench, though article 1 is not pleaded
+    skip = [{"id": old, "treatment": "NOT_APPLICABLE", "reason": ""}]
+    # the bench relies on article 1 and neither party pleaded it: it may not then set the precedent aside
+    with ready.vm.expect_revert("follow it or distinguish it"):
+        ready.hear(new, ruling("DENIED", articles=(1,), precedents=skip))
+    with ready.vm.expect_revert("follow it or distinguish it"):
+        ready.hear(new, ruling("UPHELD", articles=(1, 2), precedents=skip))
+    # it can follow the precedent, or distinguish it with a reason
+    assert ready.hear(new, ruling("UPHELD", articles=(1,), precedents=[followed(old)])) == 1
+    assert ready.case(new)["rulings"][0]["precedents"] == [followed(old)]
+
+
+def test_a_contrary_verdict_under_a_cited_article_needs_a_distinction(ready):
+    old = ready.precedent(articles="1")
+    new = ready.file(articles="2")["case"]
+    assert ready.answer(new, articles="3")["ok"]
+    with ready.vm.expect_revert("follow it or distinguish it"):
+        ready.hear(new, ruling("DENIED", articles=(1,), precedents=[{"id": old, "treatment": "NOT_APPLICABLE", "reason": ""}]))
+    assert ready.hear(new, ruling("DENIED", articles=(1,), holding=OTHER_HOLDING, precedents=[distinguished(old)])) == 2
+
+
+def test_citing_an_article_with_no_precedent_leaves_the_others_alone(ready):
+    old = ready.precedent(articles="1")
+    new = ready.file(articles="2")["case"]
+    assert ready.answer(new, articles="3")["ok"]
+    assert ready.hear(new, ruling("DENIED", articles=(3,), precedents=[{"id": old, "treatment": "NOT_APPLICABLE", "reason": ""}])) == 2
 
 
 # ---- the exhibits are sealed at the first hearing ------------------------------------------------------------------
